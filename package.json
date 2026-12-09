@@ -1,0 +1,19 @@
+{
+  "name": "daily-planner",
+  "version": "1.0.0",
+  "description": "Daily planner: Express + PostgreSQL API with a React (Vite) client",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js",
+    "build": "npm install --prefix client && npm run build --prefix client"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.0",
+    "pg": "^8.13.0"
+  }
+}
