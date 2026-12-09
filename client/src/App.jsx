@@ -45,7 +45,7 @@ export default function App() {
 
   return (
     <>
-      <header>
+      <header className="topbar">
         <h1>Daily Planner</h1>
         {user && (
           <div className="user">

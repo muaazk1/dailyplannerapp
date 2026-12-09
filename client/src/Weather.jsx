@@ -61,7 +61,7 @@ export default function Weather({ date }) {
       </form>
       {error && <p className="error" role="alert">{error}</p>}
       {data && (
-        <div aria-live="polite">
+        <div>
           <p className="place">{data.place}</p>
           {day ? (
             <>

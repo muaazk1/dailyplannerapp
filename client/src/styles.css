@@ -1,3 +1,11 @@
+/* 
+  Name: Mu'aaz Khan
+  Date: 12.01.2026
+  CSC 372-01
+
+  This is the Styles.css file for the Daily Planner app. It is responsible for defining the visual styles and layout of the application.
+*/
+
 :root {
   --paper: #eef2f4;
   --surface: #ffffff;
@@ -16,6 +24,11 @@
   box-sizing: border-box;
 }
 
+:focus-visible {
+  outline: 3px solid #e8a317;
+  outline-offset: 2px;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -29,47 +42,31 @@ h2 {
   margin: 0;
 }
 
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+  font-size: .9rem;
+  color: var(--muted);
+}
+
 button,
 input {
   font: inherit;
 }
 
-:focus-visible {
-  outline: 3px solid #e8a317;
-  outline-offset: 2px;
-}
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding: 1rem clamp(1rem, 4vw, 2.5rem);
-  background: var(--ink);
-  color: #fff;
-}
-
-.header h1 {
-  font-size: 1.4rem;
-}
-
-.user {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  font-size: .95rem;
-}
-
-.header .ghost {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .5);
-}
-
-main {
-  max-width: 62rem;
-  margin: 0 auto;
-  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+input {
+  padding: .5rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
 }
 
 button {
@@ -104,20 +101,23 @@ button.link {
   text-decoration: underline;
 }
 
-label {
+.topbar,
+.header {
   display: flex;
-  flex-direction: column;
-  gap: .25rem;
-  font-size: .9rem;
-  color: var(--muted);
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--ink);
+  color: #fff;
 }
 
-input {
-  padding: .5rem .6rem;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
-  color: var(--ink);
+.user {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-size: .95rem;
 }
 
 .auth {
@@ -127,12 +127,6 @@ input {
   padding: 1.5rem;
   border: 1px solid var(--line);
   border-radius: 8px;
-}
-
-.auth form {
-  display: grid;
-  gap: 1rem;
-  margin-top: 1rem;
 }
 
 .switch {
@@ -148,26 +142,12 @@ input {
   align-items: start;
 }
 
-@media (max-width: 760px) {
-  .planner {
-    grid-template-columns: 1fr;
-  }
-}
-
-.daynav {
+.day-header {
   display: flex;
   align-items: center;
   gap: .75rem;
   flex-wrap: wrap;
   margin-bottom: 1.25rem;
-}
-
-.daynav h2 {
-  font-size: 1.8rem;
-}
-
-.daynav input[type="date"] {
-  margin-left: auto;
 }
 
 .count {
@@ -186,12 +166,6 @@ input {
   border: 1px solid var(--line);
   border-radius: 8px;
   margin-bottom: 1rem;
-}
-
-@media (max-width: 760px) {
-  .add {
-    grid-template-columns: 1fr;
-  }
 }
 
 .tasks {
@@ -217,9 +191,60 @@ input {
   border-left-color: var(--line);
 }
 
-.task.done .title {
-  text-decoration: line-through;
+.task.editing {
+  display: block;
+}
+
+.row {
+  display: flex;
+  gap: .5rem;
+}
+
+.weather {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.error {
+  color: var(--danger);
+  margin: .5rem 0;
+}
+
+.status,
+.empty {
   color: var(--muted);
+}
+
+.status {
+  padding: 2rem;
+  text-align: center;
+}
+
+.topbar h1,
+.header h1 {
+  font-size: 1.4rem;
+}
+
+.topbar .ghost,
+.header .ghost {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .5);
+}
+
+.auth form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.day-header h2 {
+  font-size: 1.8rem;
+}
+
+.day-header input[type="date"] {
+  margin-left: auto;
 }
 
 .task input[type="checkbox"] {
@@ -240,6 +265,11 @@ input {
   overflow-wrap: anywhere;
 }
 
+.task.done .title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
 .task .meta {
   margin: .15rem 0 0;
   color: var(--muted);
@@ -252,25 +282,9 @@ input {
   gap: .4rem;
 }
 
-.task.editing {
-  display: block;
-}
-
 .task.editing form {
   display: grid;
   gap: .75rem;
-}
-
-.row {
-  display: flex;
-  gap: .5rem;
-}
-
-.weather {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 1rem;
 }
 
 .weather form {
@@ -285,7 +299,8 @@ input {
 }
 
 .weather .temp {
-  font-family: Georgia, serif;
+  font-family: inherit;
+  font-weight: 600;
   font-size: 2.4rem;
   margin: .25rem 0;
 }
@@ -295,17 +310,10 @@ input {
   color: var(--muted);
 }
 
-.error {
-  color: var(--danger);
-  margin: .5rem 0;
-}
+@media (max-width: 760px) {
 
-.status,
-.empty {
-  color: var(--muted);
-}
-
-.status {
-  padding: 2rem;
-  text-align: center;
+  .planner,
+  .add {
+    grid-template-columns: 1fr;
+  }
 }

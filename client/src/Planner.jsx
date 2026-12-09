@@ -192,7 +192,7 @@ export default function Planner() {
   return (
     <div className="planner">
       <section>
-        <div className="daynav">
+        <div className="day-header">
           <div>
             <h2 id="day-title">{formatDate(date)}</h2>
             <p className="count">{tasks.length ? `${doneCount} of ${tasks.length} done` : 'Nothing planned yet'}</p>
