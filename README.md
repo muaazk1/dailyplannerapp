@@ -2,7 +2,7 @@
 
 A full-stack web application for managing daily tasks with user authentication, date based task filtering, and live weather forecasts.
 
-**Live Deployed App:** 
+**Live Deployed App:** https://dailyplannerapp-cjns.onrender.com
 
 ## Setup Instructions
 
