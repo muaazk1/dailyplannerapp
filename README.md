@@ -48,7 +48,7 @@ Open `http://localhost:3000` in your browser.
 ### Challenges
 One of my biggest challenges was keeping the React frontend and PostgreSQL database in sync during edits and refreshes. I had to make sure that when a user adds, edits, or checks off a task, the UI updates immediately while saving the changes permanently to the right user's account. I solved this by testing each `GET`, `POST`, `PUT`, and `DELETE` route step-by-step and updating the React task list right after each successful server response.
 
-Another challenge that I faced was that at first, I needed a way to ensure logged-in users could only view, edit, or delete their own tasks. I fixed this by storing the logged in user's ID in `express-session` on login and requiring `WHERE user_id = $1` on every SQL query in the task model.
+Another challenge that I faced was that at first, I needed a way to ensure logged-in users could only view, edit, or delete their own tasks. I fixed this by adding a `user_id` column to the `tasks` table, reading the logged-in user's id from the `express-session` session in each controller, and including `user_id` in the `WHERE` part of the SQL queries in the task model. 
 
 ### Learning Outcomes
 Through this project, I gained hands-on experience building a full-stack application from designing a PostgreSQL database schema to building RESTful `GET`, `POST`, `PUT`, and `DELETE` endpoints and connecting them to a React frontend. I also learned how to manage environment variables, handle session-based authentication, and deploy a full-stack app to production.
