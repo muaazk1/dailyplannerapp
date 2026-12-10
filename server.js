@@ -12,7 +12,6 @@ import errorHandler from './middleware/errorHandler.js';
 import logger from './middleware/logger.js';
 import authRouter from './routes/auth.js';
 import taskRouter from './routes/task.js';
-import weatherRouter from './routes/weather.js';
 
 /* Check if SESSION_SECRET is set in the environment variables. If not, throw an error. */
 if (!process.env.SESSION_SECRET) {
@@ -39,7 +38,6 @@ app.use(session({
 app.use(express.static('public'));
 app.use('/api/auth', authRouter);
 app.use('/api/tasks', taskRouter);
-app.use('/api/weather', weatherRouter);
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
