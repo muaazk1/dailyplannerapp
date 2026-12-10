@@ -36,17 +36,46 @@ export default function Weather({ date }) {
      */
     async function loadWeather() {
       try {
-        const res = await fetch(`/api/weather?city=${encodeURIComponent(city)}`, { credentials: 'include' });
-        const d = await res.json();
-        if (!res.ok) throw new Error(d.error || 'Something went wrong');
-        if (!cancelled) setData(d);
+        const geoRes = await fetch(
+          `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
+        );
+        if (!geoRes.ok) throw new Error('Weather lookup failed');
+        const geo = await geoRes.json();
+        const place = geo.results?.[0];
+        if (!place) throw new Error(`No place found for "${city}"`);
+
+        const params = new URLSearchParams({
+          latitude: place.latitude,
+          longitude: place.longitude,
+          daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max',
+          temperature_unit: 'fahrenheit',
+          timezone: 'auto',
+          forecast_days: '7'
+        });
+        const wxRes = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+        if (!wxRes.ok) throw new Error('Weather lookup failed');
+        const wx = await wxRes.json();
+
+        const days = wx.daily.time.map((d, i) => ({
+          date: d,
+          code: wx.daily.weather_code[i],
+          high: Math.round(wx.daily.temperature_2m_max[i]),
+          low: Math.round(wx.daily.temperature_2m_min[i]),
+          precip: wx.daily.precipitation_probability_max[i]
+        }));
+
+        if (!cancelled) {
+          setData({ place: [place.name, place.admin1].filter(Boolean).join(', '), days });
+        }
       } catch (err) {
         if (!cancelled) { setData(null); setError(err.message); }
       }
     }
+
     loadWeather();
     return () => { cancelled = true; };
   }, [city]);
+
 
   const day = data?.days.find((d) => d.date === date);
 
