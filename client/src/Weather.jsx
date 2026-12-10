@@ -32,15 +32,16 @@ export default function Weather({ date }) {
     setError('');
 
     /**
-     * The loadWeather function that fetches the weather data for the specified city and updates the component state.
+     * The loadWeather function fetches weather data for the specified city and updates the component state accordingly.
+     * @returns {Promise<void>} A promise that resolves when the weather data is loaded or an error occurs.
      */
     async function loadWeather() {
       try {
-        const geoRes = await fetch(
+        const geocodingRes = await fetch(
           `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
         );
-        if (!geoRes.ok) throw new Error('Weather lookup failed');
-        const geo = await geoRes.json();
+        if (!geocodingRes.ok) throw new Error('Weather lookup failed');
+        const geo = await geocodingRes.json();
         const place = geo.results?.[0];
         if (!place) throw new Error(`No place found for "${city}"`);
 
@@ -52,16 +53,16 @@ export default function Weather({ date }) {
           timezone: 'auto',
           forecast_days: '7'
         });
-        const wxRes = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
-        if (!wxRes.ok) throw new Error('Weather lookup failed');
-        const wx = await wxRes.json();
+        const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?${params}`);
+        if (!weatherRes.ok) throw new Error('Weather lookup failed');
+        const weatherData = await weatherRes.json();
 
-        const days = wx.daily.time.map((d, i) => ({
+        const days = weatherData.daily.time.map((d, i) => ({
           date: d,
-          code: wx.daily.weather_code[i],
-          high: Math.round(wx.daily.temperature_2m_max[i]),
-          low: Math.round(wx.daily.temperature_2m_min[i]),
-          precip: wx.daily.precipitation_probability_max[i]
+          code: weatherData.daily.weather_code[i],
+          high: Math.round(weatherData.daily.temperature_2m_max[i]),
+          low: Math.round(weatherData.daily.temperature_2m_min[i]),
+          precip: weatherData.daily.precipitation_probability_max[i]
         }));
 
         if (!cancelled) {
